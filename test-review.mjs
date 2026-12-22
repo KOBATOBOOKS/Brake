@@ -8,9 +8,12 @@ import {resultLayoutPlan as beforePlan} from './baseline/result-layout.mjs';
 import {DEFAULT_SETTINGS} from './dist/settings.mjs';
 import {groupNumber} from './dist/input-feedback.mjs';
 
-for(const name of ['engine.mjs','settings.mjs','print.mjs','half-report.mjs','half-report.css','report.mjs','report.css','style.css','result-prototype.css','result-order.mjs','result-tabs.mjs','compact-workflow.mjs','app-navigation.css','manifest.webmanifest']){
+for(const name of ['engine.mjs','settings.mjs','print.mjs','half-report.mjs','half-report.css','report.mjs','report.css','style.css','result-prototype.css','result-order.mjs','result-tabs.mjs','compact-workflow.mjs','app-navigation.css']){
  assert.deepEqual(fs.readFileSync('dist/'+name),fs.readFileSync('baseline/'+name),name+' unchanged');
 }
+// Only the icon cache version may change in the manifest.
+const expectedManifest=fs.readFileSync('baseline/manifest.webmanifest','utf8').replaceAll('?v=20261025','?v=20261222');
+for(const dir of ['','dist/'])assert.equal(fs.readFileSync(dir+'manifest.webmanifest','utf8'),expectedManifest);
 const app=fs.readFileSync('dist/app.mjs','utf8').replace("import {arrangeInputSequence} from './input-sequence.mjs';\n",'').replace('  arrangeInputSequence(form,settings);\n','');
 assert.equal(app,fs.readFileSync('baseline/app.mjs','utf8'),'Only input presentation hook added to existing application');
 const section=s=>s.match(/<section id="settings-panel"[\s\S]*?<\/section>/)[0];

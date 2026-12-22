@@ -1,4 +1,3 @@
-/* Local review only. Do not include in the production release. */
 .sequence-table .measurement-table-head{display:none}
 #axes{display:flex;flex-direction:column;gap:7px}
 .sequence-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.85fr);align-items:center;gap:12px;min-height:54px}
@@ -13,34 +12,249 @@
 .sequence-table .parking-row h3{grid-column:1/-1;font-size:17px;margin:0 0 3px;color:var(--ink)}
 .sequence-table .parking-row>label{font-size:15px;line-height:1.5;font-weight:600}
 .sequence-table .parking-row>label span{font-size:11px;line-height:1.5;font-weight:400;margin-top:3px}
-/* Same five columns and information in both result views. */
-#result .result-large .standard-list-heading,#result .result-large .result-row>summary{grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr) 44px;gap:4px}
-#result .result-large .standard-list-heading{font-size:12px;line-height:1.5}
-#result .result-large .result-row>summary{min-height:70px;padding:12px 3px}
-#result .result-large .row-label{font-size:15px;line-height:1.6;padding-left:10px}
-#result .result-large .row-value,#result .result-large .row-force{font-size:20px;line-height:1.4;padding-left:0}
-#result .result-large .row-value small,#result .result-large .row-force small{font-size:12px;line-height:1.5}
-#result .result-large .row-threshold{font-size:15px;line-height:1.5}
-#result .result-large .row-threshold small{font-size:12px;line-height:1.5}
-#result .result-large .badge{font-size:12px;padding:5px 2px;max-width:44px;line-height:1.5}
-#result .result-large .detail-body{font-size:13px;line-height:1.7}
-#result .result-large .detail-formula{font-size:15px}
-#result .result-large .detail-body p{font-size:12px}
-@media(max-width:480px){
- .sequence-row{grid-template-columns:minmax(0,1fr) minmax(108px,.85fr);gap:10px}
- .sequence-table .parking-row{grid-template-columns:minmax(0,1fr) minmax(108px,.85fr);gap:10px}
- #result .result-large .row-label{font-size:14px}
- #result .result-large .row-value,#result .result-large .row-force{font-size:18px}
- #result .result-large .row-value small,#result .result-large .row-force small,#result .result-large .row-threshold small{font-size:11px}
- #result .result-large .row-threshold{font-size:14px}
+@media (max-width: 480px) {
+  .sequence-row,
+  .sequence-table .parking-row {
+    grid-template-columns: minmax(0, 1fr) minmax(108px, .85fr);
+    gap: 10px;
+  }
 }
-@media(max-width:350px){
- .sequence-row>label,.sequence-row>span,.sequence-table .parking-row>label{font-size:14px}
- .sequence-row{gap:8px}
- #result .result-large .standard-list-heading,#result .result-large .result-row>summary{grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr) 40px;gap:3px}
- #result .result-large .row-label{font-size:13px}
- #result .result-large .row-value,#result .result-large .row-force{font-size:17px}
- #result .result-large .row-threshold{font-size:13px}
- #result .result-large .badge{font-size:11px;max-width:40px}
- #result .result-large .standard-list-heading{font-size:11px}
+
+@media (max-width: 350px) {
+  .sequence-row {
+    gap: 8px;
+  }
+}
+
+/* Screen typography follows the existing saved display setting. */
+@media screen {
+  .app-icon { border-radius: 22%; }
+
+  .screen-app {
+    --reading-size: 24px;
+    --support-size: 18px;
+    --action-size: 20px;
+    --heading-size: 24px;
+  }
+
+  .screen-app:has(#result[data-result-view="standard"]) {
+    --reading-size: 18px;
+    --support-size: 15px;
+    --action-size: 16px;
+    --heading-size: 20px;
+  }
+
+  .screen-app > header h1,
+  .screen-app .panel-heading h2,
+  .screen-app .menu-heading h2,
+  .screen-app .information-heading h2 {
+    font-size: var(--heading-size);
+    white-space: normal;
+  }
+
+  .screen-app :is(.settings-grid, .role-settings, .measurement-meta, .extra-fields) label,
+  .screen-app .sequence-row > :is(label, span),
+  .screen-app .sequence-table .parking-row > label,
+  .screen-app :is(.check, .hold-field label, .setup-intro, .conditions-heading h3),
+  .screen-app .sequence-table .parking-row h3,
+  .screen-app .information-page :is(.usage, .sources, .release-info, .change-log h3),
+  .screen-app .information-page :is(.usage, .source-content) p {
+    font-size: var(--reading-size);
+    overflow-wrap: anywhere;
+  }
+
+  .screen-app :is(.brand p, .factory-bar, #save-state, #status-message, .panel-heading > span,
+    .small-note, .error-message, .measurement-meta label > span, .unit-stamp span,
+    .mass-instruction, .mass-instruction strong, .mass-preview, .conditions-heading > span,
+    .condition-help, .conditions-state, .input-footnote, .demo-banner, footer),
+  .screen-app .sequence-row small,
+  .screen-app .sequence-table .parking-row > label span,
+  .screen-app .information-page :is(.sources table, .release-info dl, .change-log time, .change-log ul) {
+    font-size: var(--support-size);
+    overflow-wrap: anywhere;
+  }
+
+  .screen-app :is(.header-actions #settings-toggle, .settings-actions button, .text-button,
+    .input-actions button, .menu-heading button, .app-menu nav button,
+    .app-menu .menu-calculator-link, .information-heading button),
+  #result :is(.result-display-tabs button, .panel-heading > button, .result-bottom-actions button) {
+    font-size: var(--action-size);
+    min-height: 44px;
+  }
+
+  /* Select controls previously inherited 12px from their desktop labels. */
+  @media (min-width: 481px) {
+    .screen-app :is(.settings-grid, .role-settings) select {
+      font-size: 12px;
+    }
+  }
+
+  .screen-app :is(.factory-bar, .panel-heading, .conditions-heading, .settings-actions,
+    .input-actions, footer),
+  #result .result-bottom-actions {
+    flex-wrap: wrap;
+  }
+
+  .screen-app .factory-bar > :first-child,
+  .screen-app .measurement-meta > label {
+    min-width: 0;
+  }
+
+  #result {
+    --result-label-size: 15px;
+    --result-number-size: 20px;
+    --result-unit-size: 12px;
+    --result-detail-size: 14px;
+  }
+
+  #result[data-result-view="large"] {
+    --result-label-size: 17px;
+    --result-number-size: 24px;
+    --result-unit-size: 14px;
+    --result-detail-size: 16px;
+  }
+
+  #result .result-standard :is(.standard-list-heading, .result-row > summary) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(calc(3.3 * var(--result-number-size)), 1.1fr) minmax(0, .9fr) minmax(0, 1fr) calc(3em + 5px);
+    gap: 4px;
+    font-size: var(--result-unit-size);
+    overflow-wrap: anywhere;
+  }
+
+  #result .result-standard .result-row > summary {
+    min-height: 60px;
+    padding: 8px 3px;
+  }
+
+  #result .result-standard :is(.row-label, .row-threshold) {
+    font-size: var(--result-label-size);
+    line-height: 1.35;
+  }
+
+  #result .result-standard .row-label {
+    text-wrap: balance;
+  }
+
+  #result .result-standard :is(.row-value, .row-force) {
+    padding-left: 0;
+    font-size: var(--result-number-size);
+    line-height: 1.25;
+  }
+
+  #result .result-standard .standard-list-heading span:nth-child(3) {
+    padding-left: 0;
+  }
+
+  #result .result-standard :is(.row-value small, .row-force small, .row-threshold small, .badge),
+  #result .audit-details .transfer-unit {
+    font-size: var(--result-unit-size);
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  #result .result-standard .row-threshold small {
+    word-break: keep-all;
+  }
+
+  #result .result-standard .badge {
+    max-width: 100%;
+    justify-self: end;
+    padding: 4px 2px;
+  }
+
+  #result :is(.overall-kicker, #overall p, .result-summary, .result-footnote, .detail-body,
+    .detail-body p, .audit-details, .audit-details p, .audit-details table) {
+    font-size: var(--result-detail-size);
+    overflow-wrap: anywhere;
+  }
+
+  #result .result-standard .detail-formula {
+    font-size: var(--result-label-size);
+  }
+
+  #result .audit-details td:not(:first-child) {
+    font-size: var(--result-number-size);
+  }
+
+  @media (max-width: 480px) {
+    .screen-app > header h1 {
+      font-size: var(--action-size);
+    }
+
+    #result {
+      --result-label-size: 14px;
+      --result-number-size: 18px;
+      --result-unit-size: 12px;
+    }
+
+    #result[data-result-view="large"] {
+      --result-label-size: 16px;
+      --result-number-size: 21px;
+      --result-unit-size: 13px;
+    }
+  }
+
+  @media (max-width: 369px) {
+    #result {
+      padding-inline: 6px;
+    }
+
+    #result[data-result-view="large"] {
+      --result-number-size: 19px;
+      --result-label-size: 15px;
+    }
+
+    #result .result-standard :is(.standard-list-heading, .result-row > summary) {
+      grid-template-columns: minmax(0, 1.2fr) calc(3.3 * var(--result-number-size)) minmax(0, 1fr) minmax(0, 1fr) calc(3em + 5px);
+      gap: 3px;
+    }
+
+    #result .result-standard .row-label {
+      padding-left: 10px;
+    }
+  }
+}
+
+@media screen {
+  .app-menu nav button[data-page="history"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #e5efeb;
+    color: var(--accent);
+    font-size: var(--support-size);
+  }
+
+  .app-menu [data-page="history"] strong {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--ink);
+    font-size: var(--action-size);
+  }
+
+  .app-menu [data-page="history"]::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+    margin-right: 5px;
+  }
+
+  .change-log .display-update {
+    background: #e5efeb;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .screen-app .information-page .display-update h3 {
+    font-size: var(--reading-size);
+  }
 }
