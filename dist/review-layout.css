@@ -28,6 +28,8 @@
 
 /* Screen typography follows the existing saved display setting. */
 @media screen {
+  .app-icon { border-radius: 22%; }
+
   .screen-app {
     --reading-size: 24px;
     --support-size: 18px;
